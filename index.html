@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Image Categorizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Image Categorizer</h1>
+        
+        <div class="setup-section">
+            <div class="categories">
+                <div class="category-input">
+                    <label for="category1">Category 1:</label>
+                    <input type="text" id="category1" placeholder="e.g., Cats">
+                </div>
+                <div class="category-input">
+                    <label for="category2">Category 2:</label>
+                    <input type="text" id="category2" placeholder="e.g., Dogs">
+                </div>
+            </div>
+            
+            <div class="folder-selection">
+                <input type="file" id="folderInput" webkitdirectory multiple>
+                <label for="folderInput">Select Image Folder</label>
+            </div>
+        </div>
+        
+        <div class="categories-display" id="categoriesDisplay" style="display: none;">
+            <div class="category-box" id="category1Box">
+                <h3 id="category1Title"></h3>
+                <div class="drop-zone" id="drop1"></div>
+            </div>
+            <div class="category-box" id="category2Box">
+                <h3 id="category2Title"></h3>
+                <div class="drop-zone" id="drop2"></div>
+            </div>
+        </div>
+        
+        <div class="images-section" id="imagesSection" style="display: none;">
+            <h3>Available Images</h3>
+            <div class="carousel-container">
+                <button class="carousel-nav carousel-prev" id="carouselPrev">‹</button>
+                <div class="carousel-wrapper">
+                    <div class="carousel-slide carousel-prev-image" id="carouselPrevImage"></div>
+                    <div class="carousel-slide carousel-center" id="carouselCenter"></div>
+                    <div class="carousel-slide carousel-next-image" id="carouselNextImage"></div>
+                </div>
+                <button class="carousel-nav carousel-next" id="carouselNext">›</button>
+            </div>
+        </div>
+        
+        <button id="resetButton" style="display: none;">Reset</button>
+
+        <!-- Congratulations Modal -->
+        <div id="congratulationsModal" style="display: none;" class="modal-overlay">
+            <div class="modal-content">
+                <div class="trophy">🏆</div>
+                <h2>Congratulations!</h2>
+                <p>All images have been correctly categorized!</p>
+                <button id="newGameButton">Start New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=9"></script>
+</body>
+</html>
