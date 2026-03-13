@@ -79,7 +79,7 @@ Welcome to Interactive Image Categorizer! Choose the documentation that fits you
 
 ### Developer/Advanced User
 1. README.md - Technologies section
-2. Application source files (index.html, script.js, styles.css)
+2. Application source files (index.html, script.js, static/style/styles.css)
 3. DEPLOYMENT.md - Customization section
 
 ### IT Professional/Enterprise
@@ -131,9 +131,10 @@ Welcome to Interactive Image Categorizer! Choose the documentation that fits you
 
 ### Application Files (Do NOT modify)
 ```
-index.html       - Main application interface
-script.js        - Game logic and functionality
-styles.css       - Visual styling
+index.html              - Main application interface
+script.js               - Game logic and functionality
+static/style/styles.css - Visual styling
+static/icon/favicon.svg - Application icon
 ```
 
 ### Launcher Files (For convenience)

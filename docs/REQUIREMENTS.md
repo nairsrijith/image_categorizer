@@ -84,14 +84,15 @@ sudo dnf install python3
 
 ## Application Files Checklist
 
-Required files in the same directory:
+Required files in the root directory and subdirectories:
 - [ ] `index.html` - Main application file
 - [ ] `script.js` - Application logic
-- [ ] `styles.css` - Styling
 - [ ] `start.bat` - Windows launcher (Windows only)
 - [ ] `start.sh` - Linux/macOS launcher
-- [ ] `README.md` - Full documentation
-- [ ] `QUICKSTART.md` - Quick start guide
+- [ ] `static/icon/favicon.svg` - Application icon
+- [ ] `static/style/styles.css` - Styling
+- [ ] `docs/README.md` - Full documentation
+- [ ] `docs/QUICKSTART.md` - Quick start guide
 
 ## Image Preparation Checklist
 

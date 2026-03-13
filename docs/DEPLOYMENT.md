@@ -8,13 +8,20 @@ Your Interactive Image Categorizer is now ready to distribute. Here's what's inc
 ImageCategorizer/
 ├── index.html              # Main application (DO NOT MODIFY)
 ├── script.js               # Game logic (DO NOT MODIFY)
-├── styles.css              # Styling (DO NOT MODIFY)
 ├── start.bat               # Windows launcher (EXECUTABLE)
 ├── start.sh                # macOS/Linux launcher (EXECUTABLE)
-├── README.md               # Full documentation
-├── QUICKSTART.md           # Quick start guide (START HERE)
-├── REQUIREMENTS.md         # System requirements
-└── DEPLOYMENT.md           # This file
+├── static/
+│   ├── icon/
+│   │   └── favicon.svg     # Application icon
+│   └── style/
+│       └── styles.css      # Styling (DO NOT MODIFY)
+├── docs/
+│   ├── README.md           # Full documentation
+│   ├── QUICKSTART.md       # Quick start guide (START HERE)
+│   ├── REQUIREMENTS.md     # System requirements
+│   ├── DEPLOYMENT.md       # This file
+│   └── START_HERE.md       # Documentation index
+└── images/                 # (optional sample images)
 ```
 
 ## Sharing the Application
@@ -273,7 +280,7 @@ If you need to customize:
 3. **Translate documentation** to other languages
 4. **Add custom styling** (advanced users only)
 
-**DO NOT modify** the core application files (index.html, script.js, styles.css) unless you have JavaScript/HTML knowledge.
+**DO NOT modify** the core application files (index.html, script.js, static/style/styles.css) unless you have JavaScript/HTML knowledge.
 
 ## Support Resources
 

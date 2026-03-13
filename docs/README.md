@@ -46,10 +46,11 @@ cd interactive-drags
 ```
 
 Option B: Download files manually
-Ensure you have these three files in the same directory:
+Ensure you have these files in the same directory:
 - `index.html`
 - `script.js`
-- `styles.css`
+- `static/icon/favicon.svg`
+- `static/style/styles.css`
 
 ### Step 2: Verify Python Installation
 
@@ -179,7 +180,11 @@ All standard web image formats are supported:
 my_game_folder/
 ├── index.html
 ├── script.js
-├── styles.css
+├── static/
+│   ├── icon/
+│   │   └── favicon.svg
+│   └── style/
+│       └── styles.css
 └── images/
     ├── cat1.jpg
     ├── cat2.png
@@ -298,10 +303,14 @@ lsof -ti:8000 | xargs kill -9
 
 ```
 interactive-drags/
-├── index.html        # Main HTML structure
-├── script.js         # Application logic and Web Audio API
-├── styles.css        # Styling and layout
-└── README.md         # This documentation
+├── index.html              # Main HTML structure
+├── script.js               # Application logic and Web Audio API
+├── static/
+│   ├── icon/
+│   │   └── favicon.svg     # Application icon
+│   └── style/
+│       └── styles.css      # Styling and layout
+└── README.md               # This documentation
 ```
 
 ### Key Technologies
@@ -318,10 +327,10 @@ interactive-drags/
 ### Creating a Package
 
 1. Create a folder called `ImageCategorizer` or similar
-2. Copy these files into the folder:
+2. Copy these files and folders into the folder:
    - `index.html`
    - `script.js`
-   - `styles.css`
+   - `static/` (with icon/ and style/ subdirectories)
    - `README.md`
 3. Create a `start.bat` (Windows) or `start.sh` (macOS/Linux)
 4. Zip the folder

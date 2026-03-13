@@ -14,21 +14,40 @@ body {
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
 h1 {
     text-align: center;
+    flex: 1;
     color: #333;
+    margin: 0;
+}
+
+#resetButton.btn-reset {
+    flex-shrink: 0;
+    margin-left: 20px;
 }
 
 .setup-section {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-bottom: 20px;
-    flex-wrap: wrap;
+    gap: 20px;
+    flex-wrap: nowrap;
+    width: 100%;
 }
 
 .categories {
     display: flex;
     gap: 20px;
+    flex-shrink: 0;
+    flex: 0 0 auto;
 }
 
 .category-input {
@@ -51,6 +70,9 @@ h1 {
 .folder-selection {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+    flex: 0 0 auto;
+    gap: 10px;
 }
 
 .folder-selection input[type="file"] {
@@ -58,16 +80,77 @@ h1 {
 }
 
 .folder-selection label {
-    background-color: #007bff;
-    color: white;
+    font-size: 16px;
     padding: 10px 20px;
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    white-space: nowrap;
+    display: inline-block;
 }
 
 .folder-selection label:hover {
     background-color: #0056b3;
+}
+
+.setup-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-reset {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-reset:hover {
+    background-color: #c82333;
+}
+
+#setupContainer {
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    flex-wrap: nowrap !important;
+    min-width: 100% !important;
+}
+
+#setupContainer .folder-selection {
+    flex-shrink: 0;
+    flex: 0 0 auto;
+}
+
+#folderLabel.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #ccc;
+}
+
+#folderLabel.disabled:hover {
+    background-color: #ccc;
 }
 
 .categories-display {
@@ -218,6 +301,16 @@ h1 {
     display: block;
 }
 
+.drop-zone .image-item {
+    width: 60px;
+    height: 60px;
+}
+
+.drop-zone .image-item img {
+    width: 60px;
+    height: 60px;
+}
+
 .overlay {
     position: absolute;
     top: 0;
@@ -239,23 +332,6 @@ h1 {
 
 .overlay.incorrect {
     background-color: rgba(255, 0, 0, 0.8);
-}
-
-#resetButton {
-    display: block;
-    margin: 20px auto;
-    padding: 10px 20px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
-}
-
-#resetButton:hover {
-    background-color: #c82333;
 }
 
 .drag-over {
@@ -285,6 +361,18 @@ h1 {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     max-width: 500px;
     animation: slideIn 0.3s ease-out;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.modal-buttons .btn {
+    flex: 1;
+    max-width: 150px;
 }
 
 @keyframes slideIn {

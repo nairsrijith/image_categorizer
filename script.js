@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const category1Input = document.getElementById('category1');
     const category2Input = document.getElementById('category2');
     const folderInput = document.getElementById('folderInput');
+    const setupContainer = document.getElementById('setupContainer');
+    const folderLabel = document.getElementById('folderLabel');
     const categoriesDisplay = document.getElementById('categoriesDisplay');
     const category1Title = document.getElementById('category1Title');
     const category2Title = document.getElementById('category2Title');
@@ -12,10 +14,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const carouselPrev = document.getElementById('carouselPrev');
     const carouselNext = document.getElementById('carouselNext');
     const resetButton = document.getElementById('resetButton');
+
     const drop1 = document.getElementById('drop1');
     const drop2 = document.getElementById('drop2');
     const congratulationsModal = document.getElementById('congratulationsModal');
     const newGameButton = document.getElementById('newGameButton');
+    const resetConfirmModal = document.getElementById('resetConfirmModal');
+    const resetConfirmYes = document.getElementById('resetConfirmYes');
+    const resetConfirmNo = document.getElementById('resetConfirmNo');
+
+    console.log('ResetButton element:', resetButton);
 
     let images = [];
     let category1 = '';
@@ -87,20 +95,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Enable categories display when both categories are entered
+    // Enable folder button when both categories are entered
     function checkCategories() {
         category1 = category1Input.value.trim();
         category2 = category2Input.value.trim();
         if (category1 && category2) {
-            category1Title.textContent = category1;
-            category2Title.textContent = category2;
-            categoriesDisplay.style.display = 'flex';
-            imagesSection.style.display = 'block';
-            resetButton.style.display = 'block';
+            folderInput.disabled = false;
+            folderLabel.classList.remove('disabled');
         } else {
-            categoriesDisplay.style.display = 'none';
-            imagesSection.style.display = 'none';
-            resetButton.style.display = 'none';
+            folderInput.disabled = true;
+            folderLabel.classList.add('disabled');
         }
     }
 
@@ -155,6 +159,15 @@ document.addEventListener('DOMContentLoaded', function() {
         totalImages = images.length;
         congratulationsModal.style.display = 'none';
         shuffleArray(images);
+        
+        // Show categories display and images section, hide setup
+        setupContainer.style.display = 'none';
+        category1Title.textContent = category1;
+        category2Title.textContent = category2;
+        categoriesDisplay.style.display = 'flex';
+        imagesSection.style.display = 'block';
+        resetButton.style.display = 'inline-block';
+        
         displayImages();
     });
 
@@ -329,23 +342,43 @@ document.addEventListener('DOMContentLoaded', function() {
         draggedElement = null;
     });
 
-    // Reset functionality
+    // Reset functionality on main game page
     resetButton.addEventListener('click', function() {
-        if (confirm('Are you sure you want to reset? This will clear all categories and images.')) {
-            category1Input.value = '';
-            category2Input.value = '';
-            folderInput.value = '';
-            images = [];
-            draggedElement = null;
-            currentCenterIndex = 0;
-            checkCategories();
-            carouselCenter.innerHTML = '';
-            carouselPrevImage.innerHTML = '';
-            carouselNextImage.innerHTML = '';
-            drop1.innerHTML = '';
-            drop2.innerHTML = '';
-            congratulationsModal.style.display = 'none';
-        }
+        console.log('Reset button clicked');
+        resetConfirmModal.style.display = 'flex';
+    });
+
+    // Handle reset confirmation - Yes
+    resetConfirmYes.addEventListener('click', function() {
+        console.log('Confirmed reset');
+        category1Input.value = '';
+        category2Input.value = '';
+        folderInput.value = '';
+        images = [];
+        totalImages = 0;
+        draggedElement = null;
+        currentCenterIndex = 0;
+        
+        console.log('About to set setupContainer display to flex');
+        setupContainer.style.display = 'flex';
+        categoriesDisplay.style.display = 'none';
+        imagesSection.style.display = 'none';
+        resetButton.style.display = 'none';
+        
+        carouselCenter.innerHTML = '';
+        carouselPrevImage.innerHTML = '';
+        carouselNextImage.innerHTML = '';
+        drop1.innerHTML = '';
+        drop2.innerHTML = '';
+        congratulationsModal.style.display = 'none';
+        resetConfirmModal.style.display = 'none';
+        checkCategories();
+        console.log('Reset completed');
+    });
+
+    // Handle reset confirmation - No/Cancel
+    resetConfirmNo.addEventListener('click', function() {
+        resetConfirmModal.style.display = 'none';
     });
 
     // New game functionality
@@ -357,12 +390,19 @@ document.addEventListener('DOMContentLoaded', function() {
         totalImages = 0;
         draggedElement = null;
         currentCenterIndex = 0;
-        checkCategories();
+        
+        categoriesDisplay.style.display = 'none';
+        imagesSection.style.display = 'none';
+        resetButton.style.display = 'none';
+        congratulationsModal.style.display = 'none';
+        
         carouselCenter.innerHTML = '';
         carouselPrevImage.innerHTML = '';
         carouselNextImage.innerHTML = '';
         drop1.innerHTML = '';
         drop2.innerHTML = '';
-        congratulationsModal.style.display = 'none';
+        
+        setupContainer.style.display = 'flex';
+        checkCategories();
     });
 });
